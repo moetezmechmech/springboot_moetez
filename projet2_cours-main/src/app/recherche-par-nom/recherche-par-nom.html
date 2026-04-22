@@ -1,0 +1,62 @@
+<h1 class="text-center mt-3">Recherche des Cours par Nom</h1>
+
+<div class="container">
+
+  <form class="form-inline mt-4">
+    <div class="form-group mx-sm-3 mb-3">
+      <label class="form-label">Nom Cours (en tapant) :</label>
+      <input type="text" class="form-control" placeholder="Tapez un nom..."
+             [(ngModel)]="searchTerm" name="searchTerm"
+             (keyup)="onKeyUp(searchTerm)" />
+    </div>
+  </form>
+
+  <form class="form-inline">
+    <div class="form-group mx-sm-3 mb-2 mt-2">
+      <label class="form-label">Nom Cours :</label>
+      <input type="text" class="form-control" [(ngModel)]="nomCours"
+             name="nomCours" placeholder="Saisir le nom exact" />
+      <button type="button" (click)="rechercherCours()"
+              class="btn btn-primary mb-2 ms-2 mt-2">
+        Rechercher
+      </button>
+    </div>
+  </form>
+
+  <div *ngIf="cours.length > 0; else aucunResultat" class="card shadow mt-3 mb-4">
+    <div class="card-body">
+      <table class="table table-bordered table-striped">
+        <thead class="thead-dark">
+          <tr>
+            <th>ID</th>
+            <th>Nom Cours</th>
+            <th>Section</th>
+            <th>Prix</th>
+            <th>Date Création</th>
+            <th *ngIf="authService.isAdmin()">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of cours">
+            <td>{{ c.idCours }}</td>
+            <td>{{ c.nomCours }}</td>
+            <td>{{ c.section?.nomSection }}</td>
+            <td>{{ c.prixCours }}</td>
+            <td>{{ c.dateCreation | date:'dd/MM/yyyy' }}</td>
+            <td *ngIf="authService.isAdmin()">
+              <button class="btn btn-success btn-sm me-2" (click)="modifierCours(c)">Modifier</button>
+              <button class="btn btn-danger btn-sm" (click)="supprimerCours(c)">Supprimer</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <ng-template #aucunResultat>
+    <p *ngIf="searchTerm || nomCours" class="mt-3 text-muted">
+      Aucun cours trouvé pour ce nom.
+    </p>
+  </ng-template>
+
+</div>

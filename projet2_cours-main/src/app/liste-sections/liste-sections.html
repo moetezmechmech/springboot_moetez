@@ -1,0 +1,31 @@
+<div class="container">
+  <app-update-section [section]="updatedSec"
+                      (sectionUpdated)="sectionUpdated($event)"
+                      [ajout]="ajout">
+  </app-update-section>
+
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Id Section</th>
+            <th>Nom Section</th>
+            <th>Description</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        @for(sec of sections; track sec.idSection) {
+          <tbody>
+            <tr>
+              <td>{{ sec.idSection }}</td>
+              <td>{{ sec.nomSection }}</td>
+              <td>{{ sec.descriptionSection }}</td>
+              <td><a class="btn btn-success" (click)="updateSec(sec)">Editer</a></td>
+            </tr>
+          </tbody>
+        }
+      </table>
+    </div>
+  </div>
+</div>

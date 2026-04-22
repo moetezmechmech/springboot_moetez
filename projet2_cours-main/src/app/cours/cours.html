@@ -1,0 +1,29 @@
+<div class="container">
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <table class="table table-striped">
+        <tr>
+          <th>Id</th>
+          <th>Nom Cours</th>
+          <th>Section</th>
+          <th>Prix</th>
+          <th>Date Création</th>
+          <th *ngIf="authService.isAdmin()">Actions</th>
+        </tr>
+        <tbody *ngFor="let c of cours">
+          <tr>
+            <td>{{ c.idCours }}</td>
+            <td>{{ c.nomCours }}</td>
+            <td>{{ c.section?.nomSection || 'PAS DE SECTION' }}</td>
+            <td>{{ c.prixCours }}</td>
+            <td>{{ c.dateCreation | date:'dd/MM/yyyy' }}</td>
+            <td *ngIf="authService.isAdmin()">
+              <button class="btn btn-danger btn-sm me-3" (click)="supprimerCours(c)">Supprimer</button>
+              <a class="btn btn-success btn-sm" [routerLink]="['/updateCours', c.idCours]">Modifier</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

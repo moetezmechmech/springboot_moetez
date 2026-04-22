@@ -1,0 +1,55 @@
+<div class="container">
+  <div><h2>Ajouter un Cours :</h2></div>
+
+  <form #addForm="ngForm">
+
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Nom Cours</label>
+      <input type="text" [(ngModel)]="newCours.nomCours" name="nomCours"
+             class="form-control" required minlength="4" #nomCtrl="ngModel">
+      <div class="text-danger" *ngIf="nomCtrl.invalid && nomCtrl.touched">
+        Le nom doit comporter au moins 4 caractères.
+      </div>
+    </div>
+
+    <div class="col-sm-2 col-md-2 col-lg-2">
+      <label>Prix Cours</label>
+      <input type="number" [(ngModel)]="newCours.prixCours" name="prixCours"
+             class="form-control" required min="10" #prixCtrl="ngModel">
+      <div class="text-danger" *ngIf="prixCtrl.invalid && prixCtrl.touched">
+        Le prix minimum est 10.
+      </div>
+    </div>
+
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Date Création</label>
+      <input type="date" [(ngModel)]="newCours.dateCreation" name="dateCreation"
+             class="form-control" required #dateCtrl="ngModel">
+      <div class="text-danger" *ngIf="dateCtrl.invalid && dateCtrl.touched">
+        La date est obligatoire.
+      </div>
+    </div>
+
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Section</label>
+      <select class="form-control form-control-lg" [(ngModel)]="newIdSection"
+              name="idSection" required #secCtrl="ngModel">
+        <option value="">-- Choisir une section --</option>
+        <option *ngFor="let sec of sections" [value]="sec.idSection">
+          {{ sec.nomSection }}
+        </option>
+      </select>
+      <div class="text-danger" *ngIf="secCtrl.invalid && secCtrl.touched">
+        Veuillez choisir une section.
+      </div>
+    </div>
+
+    <div class="mt-2">
+      <button type="button" class="btn btn-success"
+              (click)="addCours()" [disabled]="addForm.invalid">
+        Ajouter
+      </button>
+    </div>
+
+  </form>
+</div>

@@ -1,0 +1,52 @@
+<h1 style="text-align: center;">Recherche de cours par section</h1>
+
+<div class="container">
+  <div class="form-group mt-3 mb-3">
+    <label>Sélectionnez une section :</label>
+    <select id="idSection" name="idSection" class="form-control"
+            [(ngModel)]="idSection" (change)="onChange()">
+      <option value="">-- Choisissez une section --</option>
+      @for (s of sections; track s.idSection) {
+        <option [value]="s.idSection">{{ s.nomSection }}</option>
+      }
+    </select>
+  </div>
+
+  <div *ngIf="idSection && cours && cours.length > 0; else aucunResultat">
+    <table class="table table-bordered table-striped mt-3">
+      <thead class="thead-dark">
+        <tr>
+          <th>ID</th>
+          <th>Nom Cours</th>
+          <th>Section</th>
+          <th>Prix</th>
+          <th>Date Création</th>
+          @if(authService.isAdmin()) {
+            <th>Actions</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (c of cours; track c.idCours) {
+          <tr>
+            <td>{{ c.idCours }}</td>
+            <td>{{ c.nomCours }}</td>
+            <td>{{ c.section?.nomSection }}</td>
+            <td>{{ c.prixCours }}</td>
+            <td>{{ c.dateCreation | date:'dd/MM/yyyy' }}</td>
+            @if(authService.isAdmin()) {
+              <td>
+                <button class="btn btn-success btn-sm me-2" (click)="modifierCours(c)">Modifier</button>
+                <button class="btn btn-danger btn-sm" (click)="supprimerCours(c)">Supprimer</button>
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #aucunResultat>
+    <p *ngIf="idSection">Aucun cours trouvé pour cette section.</p>
+  </ng-template>
+</div>

@@ -1,0 +1,63 @@
+<div class="container">
+  <div><h2>Modifier un Cours :</h2></div>
+
+  <form #updateForm="ngForm">
+
+    <div class="col-sm-2 col-md-2 col-lg-2">
+      <label>ID Cours</label>
+      <input readonly type="text" [(ngModel)]="currentCours.idCours"
+             name="idCours" class="form-control">
+    </div>
+
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Nom Cours</label>
+      <input type="text" [(ngModel)]="currentCours.nomCours" name="nomCours"
+             class="form-control" required minlength="4" #nomCtrl="ngModel">
+      <div class="text-danger" *ngIf="nomCtrl.invalid && nomCtrl.touched">
+        Le nom doit comporter au moins 4 caractères.
+      </div>
+    </div>
+
+    <div class="col-sm-2 col-md-2 col-lg-2">
+      <label>Prix Cours</label>
+      <input type="number" [(ngModel)]="currentCours.prixCours" name="prixCours"
+             class="form-control" required min="10" #prixCtrl="ngModel">
+      <div class="text-danger" *ngIf="prixCtrl.invalid && prixCtrl.touched">
+        Le prix minimum est 10.
+      </div>
+    </div>
+
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Date Création</label>
+      <input type="date"
+             [ngModel]="currentCours.dateCreation | date:'yyyy-MM-dd'"
+             (ngModelChange)="currentCours.dateCreation = $event"
+             name="dateCreation" class="form-control" required #dateCtrl="ngModel">
+      <div class="text-danger" *ngIf="dateCtrl.invalid && dateCtrl.touched">
+        La date est obligatoire.
+      </div>
+    </div>
+
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Section</label>
+      <select class="form-control form-control-lg" [(ngModel)]="updatedSecId"
+              name="idSection" required #secCtrl="ngModel">
+        <option value="">-- Choisir une section --</option>
+        <option *ngFor="let sec of sections" [value]="sec.idSection">
+          {{ sec.nomSection }}
+        </option>
+      </select>
+      <div class="text-danger" *ngIf="secCtrl.invalid && secCtrl.touched">
+        Veuillez choisir une section.
+      </div>
+    </div>
+
+    <div class="mt-2">
+      <button type="button" class="btn btn-success"
+              (click)="updateCours()" [disabled]="updateForm.invalid">
+        Modifier
+      </button>
+    </div>
+
+  </form>
+</div>

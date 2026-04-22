@@ -1,0 +1,37 @@
+<div class="container mt-4">
+  <div class="card shadow mb-4">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">{{ ajout ? 'Ajouter' : 'Modifier' }} une Section</h4>
+    </div>
+    <div class="card-body">
+      <form>
+        <div class="mb-3 w-50" [hidden]="ajout">
+          <label class="form-label">ID Section</label>
+          <input readonly type="text" [(ngModel)]="section.idSection"
+                 name="idSection" class="form-control">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Nom Section</label>
+          <input type="text" [(ngModel)]="section.nomSection"
+                 name="nomSection" class="form-control"
+                 placeholder="Ex: Frontend, Backend..." required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Description</label>
+          <input type="text" [(ngModel)]="section.descriptionSection"
+                 name="descriptionSection" class="form-control"
+                 placeholder="Description de la section...">
+        </div>
+
+        <div class="text-end">
+          <button type="button" class="btn btn-success px-4"
+                  [disabled]="!section.nomSection" (click)="saveSection()">
+            {{ ajout ? 'Ajouter' : 'Modifier' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
